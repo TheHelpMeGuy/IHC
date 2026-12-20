@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IHC · In H0me Connections</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#f7fbfd;--bg2:#e6f2f7;--ink:#24424f;--soft:#6c8c99;--card:rgba(255,255,255,.62);--line:rgba(255,255,255,.9);--glow:#bfe3ee;--accent:#3d8fab;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg1:#0f1c22;--bg2:#16303a;--ink:#e3f2f7;--soft:#8fb2bf;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--glow:#2c5a6b;--accent:#7cc6dd}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;background:linear-gradient(170deg,var(--bg1),var(--bg2));overflow-x:hidden}
+.river{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.river::before,.river::after{content:"";position:absolute;left:-50%;width:200%;height:60%;background:radial-gradient(ellipse at 50% 50%,var(--glow) 0,transparent 62%);opacity:.55;animation:flow 26s ease-in-out infinite alternate}
+.river::before{top:5%;transform:rotate(-6deg)}
+.river::after{top:45%;transform:rotate(5deg);animation-duration:34s;animation-direction:alternate-reverse;opacity:.4}
+.glint{position:absolute;width:140px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:0;animation:glint 9s ease-in-out infinite}
+.glint:nth-child(1){top:18%;left:12%}.glint:nth-child(2){top:34%;left:60%;animation-delay:3s}.glint:nth-child(3){top:58%;left:28%;animation-delay:6s}.glint:nth-child(4){top:76%;left:70%;animation-delay:1.5s}
+@keyframes flow{from{transform:translateX(-6%) rotate(-6deg)}to{transform:translateX(6%) rotate(-3deg)}}
+@keyframes glint{0%,100%{opacity:0;transform:translateX(-30px)}50%{opacity:.9;transform:translateX(30px)}}
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:28px 18px 60px}
+header{text-align:center;padding:36px 0 26px}
+h1{margin:0;font-weight:300;letter-spacing:.32em;font-size:clamp(2.2rem,9vw,3.6rem)}
+.tag{margin:8px 0 0;color:var(--soft);letter-spacing:.14em;font-size:.85rem}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;color:var(--soft);margin:0 2px 16px;min-height:24px}
+.crumbs button{all:unset;cursor:pointer;color:var(--accent)}
+.crumbs button:hover{text-decoration:underline}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{display:block;text-align:left;font:inherit;color:inherit;text-decoration:none;cursor:pointer;padding:20px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(61,143,171,.10);transition:transform .5s ease,box-shadow .5s ease;opacity:0;animation:rise .8s ease forwards}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(61,143,171,.18)}
+.card h2{margin:0 0 6px;font-size:1.05rem;font-weight:500}
+.card p{margin:0;color:var(--soft);font-size:.86rem;line-height:1.4}
+.pill{display:inline-block;margin-top:10px;padding:2px 10px;border-radius:99px;font-size:.72rem;background:var(--glow);color:var(--ink)}
+.empty{color:var(--soft);padding:14px 4px;font-size:.9rem}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+footer{text-align:center;color:var(--soft);font-size:.78rem;margin-top:40px;letter-spacing:.1em}
+@media (prefers-reduced-motion:reduce){.river::before,.river::after,.glint,.card{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="river"><i class="glint"></i><i class="glint"></i><i class="glint"></i><i class="glint"></i></div>
+<main>
+<header><h1>IHC</h1><p class="tag">IN H0ME CONNECTIONS</p></header>
+<nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+<section class="grid" id="grid"></section>
+<footer>flow slowly</footer>
+</main>
+<script>
+var TREE = {
+  title: "Home",
+  children: [
+    { title: "Connections", note: "Games, socials and Discord", children: [
+      { title: "Games", note: "Where I play", children: [
+        { title: "ZR", note: "Clips, servers and my channel", children: [
+          { title: "Clips", note: "Highlights from my games", link: "#" },
+          { title: "Discord servers", note: "Join the community", link: "#" },
+          { title: "YouTube", note: "My channel", link: "#" },
+          { title: "Hacks", note: "Scripts and tools for ZR", children: [
+            { title: "Extension", note: "Black Roof browser extension. Install link coming soon.", link: "#", status: "on" }
+          ]}
+        ]}
+      ]},
+      { title: "Socials", note: "Find me around the web", children: [] },
+      { title: "Discord", note: "Servers I run or hang out in", children: [] }
+    ]},
+    { title: "Projects", note: "Things I've made", children: [
+      { title: "ZR2", note: "Browser game, inspired by ZR", link: "#" },
+      { title: "Input Overlay", note: "Keyboard and mouse overlay", link: "#" }
+    ]},
+    { title: "Videos", note: "Links to my videos", children: [] },
+    { title: "Hacks", note: "Scripts and extensions", children: [
+      { title: "Black Roof", note: "Darkens roofs and ground in ZR. Press G to toggle.", link: "#", status: "on" }
+    ]},
+    { title: "CCE", note: "Folders and more, added any time", children: [] }
+  ]
+};
+var path = [TREE];
+var grid = document.getElementById("grid"), crumbs = document.getElementById("crumbs");
+function render(){
+  var node = path[path.length-1];
+  crumbs.innerHTML = "";
+  path.forEach(function(n,i){
+    var b = document.createElement(i === path.length-1 ? "span" : "button");
+    b.textContent = n.title;
+    if(i < path.length-1){ b.onclick = function(){ path = path.slice(0,i+1); render(); }; }
+    crumbs.appendChild(b);
+    if(i < path.length-1){ var s = document.createElement("span"); s.textContent = "›"; crumbs.appendChild(s); }
+  });
+  grid.innerHTML = "";
+  if(!node.children || !node.children.length){
+    grid.innerHTML = '<div class="empty">Nothing here yet. It will fill up soon.</div>';
+    return;
+  }
+  node.children.forEach(function(c,i){
+    var el = document.createElement(c.children ? "button" : "a");
+    el.className = "card";
+    el.style.animationDelay = (i*90)+"ms";
+    el.innerHTML = "<h2></h2><p></p>";
+    el.querySelector("h2").textContent = c.title;
+    el.querySelector("p").textContent = c.note || "";
+    if(c.status){ var p = document.createElement("span"); p.className = "pill"; p.textContent = "Status: " + c.status; el.appendChild(p); }
+    if(c.children){ el.onclick = function(){ path.push(c); render(); }; }
+    else { el.href = c.link || "#"; el.target = "_blank"; el.rel = "noopener"; }
+    grid.appendChild(el);
+  });
+}
+render();
+</script>
+</body>
+</html>
