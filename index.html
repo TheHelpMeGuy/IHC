@@ -5,7 +5,8 @@
 <title>IHC · In H0me Connections</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg1:#f7fbfd;--bg2:#e6f2f7;--ink:#24424f;--soft:#6c8c99;--card:rgba(255,255,255,.62);--line:rgba(255,255,255,.9);--glow:#bfe3ee;--accent:#3d8fab;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg1:#f7fbfd;--bg2:#e6f2f7;--ink:#24424f;--soft:#6c8c99;--card:rgba(255,255,255,.62);--line:rgba(255,255,255,.9);--glow:#bfe3ee;--accent:#3d8fab;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{--bg1:#0f1c22;--bg2:#16303a;--ink:#e3f2f7;--soft:#8fb2bf;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--glow:#2c5a6b;--accent:#7cc6dd}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;background:linear-gradient(120deg,var(--bg1),var(--bg2),var(--glow),var(--bg2),var(--bg1));background-size:300% 300%;animation:shift 40s ease-in-out infinite;overflow-x:hidden}
@@ -31,6 +32,17 @@ h1{margin:0;font-weight:300;letter-spacing:.32em;font-size:clamp(2.2rem,9vw,3.6r
 .card p{margin:0;color:var(--soft);font-size:1rem;line-height:1.5}
 .pill{display:inline-block;margin-top:10px;padding:2px 10px;border-radius:99px;font-size:.72rem;background:var(--glow);color:var(--ink)}
 .empty{color:var(--soft);padding:14px 4px;font-size:.9rem}
+.thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:0 0 14px}
+[hidden]{display:none!important}
+.flora{position:fixed;z-index:0;width:clamp(120px,26vw,230px);height:auto;pointer-events:none;opacity:.5;overflow:visible}
+.flora.tl{top:0;left:0}.flora.tr{top:0;right:0;transform:scaleX(-1)}.flora.bl{bottom:0;left:0;transform:scaleY(-1)}.flora.br{bottom:0;right:0;transform:scale(-1,-1)}
+@media (prefers-color-scheme:dark){.flora{opacity:.3}}
+.ctl{display:flex;gap:8px;margin-top:8px}
+.ctl button,#bar button{font:inherit;font-size:.8rem;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#bar{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;display:flex;gap:6px}
+#panel,#outbox{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:min(520px,94vw);padding:16px;border-radius:20px;background:var(--bg1);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.18);display:grid;gap:8px}
+#panel input[type=text],#panel textarea,#outbox textarea{font:inherit;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#outbox textarea{height:180px;font-family:monospace;font-size:.75rem}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @keyframes hue{from{filter:hue-rotate(-14deg)}to{filter:hue-rotate(18deg)}}
@@ -39,11 +51,22 @@ h1{margin:0;font-weight:300;letter-spacing:.32em;font-size:clamp(2.2rem,9vw,3.6r
 </head>
 <body>
 <div class="river"><i class="glint"></i><i class="glint"></i><i class="glint"></i><i class="glint"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="vine" fill="none" stroke="#6fa57e" stroke-width="2" stroke-linecap="round"><path d="M-4 12C50 18 100 50 130 120"/><path d="M-4 60C30 70 55 95 66 150"/><g stroke="none" fill="#8fc19a"><ellipse cx="35" cy="22" rx="16" ry="7" transform="rotate(15 35 22)"/><ellipse cx="72" cy="42" rx="16" ry="7" transform="rotate(35 72 42)"/><ellipse cx="104" cy="74" rx="16" ry="7" transform="rotate(55 104 74)"/><ellipse cx="124" cy="104" rx="16" ry="7" transform="rotate(65 124 104)"/><ellipse cx="27" cy="75" rx="14" ry="6" transform="rotate(20 27 75)"/><ellipse cx="46" cy="95" rx="14" ry="6" transform="rotate(55 46 95)"/><ellipse cx="61" cy="128" rx="14" ry="6" transform="rotate(78 61 128)"/></g><g fill="#fff" stroke="none"><circle cx="131" cy="124" r="5"/><circle cx="67" cy="152" r="4"/><circle cx="52" cy="32" r="3.5"/><circle cx="90" cy="54" r="3"/></g></g></defs></svg>
+<svg class="flora tl" viewBox="0 0 200 200" aria-hidden="true"><use href="#vine"/></svg><svg class="flora tr" viewBox="0 0 200 200" aria-hidden="true"><use href="#vine"/></svg><svg class="flora bl" viewBox="0 0 200 200" aria-hidden="true"><use href="#vine"/></svg><svg class="flora br" viewBox="0 0 200 200" aria-hidden="true"><use href="#vine"/></svg>
 <main>
 <header><h1>IHC</h1><p class="tag">IN H0ME CONNECTIONS</p></header>
 <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
 <section class="grid" id="grid"></section>
-
+<div id="panel" hidden>
+<input type="text" id="e-title" placeholder="Title">
+<textarea id="e-note" rows="2" placeholder="Short description"></textarea>
+<input type="text" id="e-link" placeholder="Link (https://...)">
+<input type="text" id="e-yt" placeholder="YouTube video ID for the thumbnail (optional)">
+<label><input type="checkbox" id="e-folder"> Folder (holds more cards)</label>
+<div class="ctl"><button id="e-save">Save</button><button id="e-cancel">Cancel</button></div>
+</div>
+<div id="outbox" hidden><textarea id="e-out" readonly></textarea><small>Paste this over the old TREE in index.html on GitHub.</small><div class="ctl"><button id="e-close">Close</button></div></div>
+<div id="bar" hidden><button id="b-add">+ Add card</button><button id="b-code">Copy code</button><button id="b-exit">Exit</button></div>
 </main>
 <script>
 var TREE = {
@@ -52,20 +75,37 @@ var TREE = {
     { title: "Connections", note: "Games, socials and Discord", children: [
       { title: "Games", note: "Where I play", children: [
         { title: "ZR", note: "Clips, servers and my channel", children: [
-          { title: "Clips", note: "Highlights from my games", link: "#" },
+          { title: "Clips", note: "Highlights from my games", children: [
+            { title: "ZR video 1", note: "Add a short description here", link: "https://youtu.be/F7RO3zTSzK8", yt: "F7RO3zTSzK8" },
+            { title: "ZR short", note: "Add a short description here", link: "https://www.youtube.com/shorts/qnjKPPqI4-U", yt: "qnjKPPqI4-U" }
+          ]},
           { title: "Discord servers", note: "Join the community", link: "#" },
-          { title: "YouTube", note: "My channel", link: "#" },
+          { title: "YouTube", note: "My channel and Medal", children: [
+            { title: "YouTube channel", note: "@thehelpmeguyyt", link: "https://youtube.com/@thehelpmeguyyt" },
+            { title: "Medal", note: "My clips on Medal", link: "https://medal.tv/u/TheHelpMeGuy?invite=ur-MSxNSlYsMTE1MzQxNzIzNw" }
+          ]},
           { title: "Hacks", note: "Scripts and tools for ZR", children: [
             { title: "Extension", note: "Black Roof browser extension. Install link coming soon.", link: "#", status: "on" }
           ]}
+        ]},
+        { title: "Fortnite", note: "Videos and clips", children: [
+          { title: "Fortnite video", note: "Add a short description here", link: "https://youtu.be/M8ZbnhEsZl4", yt: "M8ZbnhEsZl4" }
+        ]},
+        { title: "CS2", note: "Videos and clips", children: [
+          { title: "CS2 video", note: "Add a short description here", link: "https://youtu.be/v-dPCLDu1t0", yt: "v-dPCLDu1t0" }
+        ]},
+        { title: "Pixel Gun 3D", note: "Videos and clips", children: [
+          { title: "Pixel Gun 3D video", note: "Add a short description here", link: "https://youtu.be/6-YVUFX49_k", yt: "6-YVUFX49_k" }
         ]}
       ]},
-      { title: "Socials", note: "Find me around the web", children: [] },
+      { title: "Socials", note: "Find me around the web", children: [
+        { title: "TheHelpMeGuyYT", note: "Gaming, phonk edits, crazy moments, insane plays, and all things gaming culture. Expect highlights, funny moments, and content", link: "https://youtube.com/@thehelpmeguyyt" }
+      ]},
       { title: "Discord", note: "Servers I run or hang out in", children: [] }
     ]},
     { title: "Projects", note: "Things I've made", children: [
-      { title: "ZR2", note: "Browser game, inspired by ZR", link: "#" },
-      { title: "Input Overlay", note: "Keyboard and mouse overlay", link: "#" }
+      { title: "Nycron AI", note: "My AI control center", link: "https://nycronai-control-center.base44.app" },
+      { title: "ZR2", note: "Browser game, inspired by ZR. Discord link coming soon.", link: "#" }
     ]},
     { title: "Videos", note: "Links to my videos", children: [] },
     { title: "CCE", note: "Folders and more, added any time", children: [] }
@@ -95,12 +135,27 @@ function render(){
     el.innerHTML = "<h2></h2><p></p>";
     el.querySelector("h2").textContent = c.title;
     el.querySelector("p").textContent = c.note || "";
+    if(c.yt || c.thumb){ var im = document.createElement("img"); im.className = "thumb"; im.alt = ""; im.loading = "lazy"; im.onerror = function(){ im.remove(); }; im.src = c.thumb || ("https://i.ytimg.com/vi/" + c.yt + "/hqdefault.jpg"); el.insertBefore(im, el.firstChild); }
     if(c.status){ var p = document.createElement("span"); p.className = "pill"; p.textContent = "Status: " + c.status; el.appendChild(p); }
     if(c.children){ el.onclick = function(){ path.push(c); render(); }; }
     else { el.href = c.link || "#"; el.target = "_blank"; el.rel = "noopener"; }
-    grid.appendChild(el);
+    if(admin){ var w = document.createElement("div"); w.appendChild(el); var ct = document.createElement("div"); ct.className = "ctl"; ct.innerHTML = "<button>Edit</button><button>Delete</button>"; var d = ct.children[1]; ct.children[0].onclick = function(){ openEd(c); }; d.onclick = function(){ if(d.textContent === "Delete"){ d.textContent = "Sure?"; } else { node.children.splice(i,1); render(); } }; w.appendChild(ct); grid.appendChild(w); }
+    else { grid.appendChild(el); }
   });
 }
+var admin = location.hash === "#admin";
+window.onhashchange = function(){ location.reload(); };
+var panel = document.getElementById("panel"), cur = null;
+function f(id){ return document.getElementById(id); }
+function setOpt(o,k,v){ v = v.trim(); if(v){ o[k] = v; } else { delete o[k]; } }
+function openEd(c){ cur = c; f("e-title").value = c.title || ""; f("e-note").value = c.note || ""; f("e-link").value = c.link || ""; f("e-yt").value = c.yt || ""; f("e-folder").checked = !!c.children; panel.hidden = false; }
+f("e-save").onclick = function(){ cur.title = f("e-title").value; cur.note = f("e-note").value; setOpt(cur,"link",f("e-link").value); setOpt(cur,"yt",f("e-yt").value); if(f("e-folder").checked){ cur.children = cur.children || []; delete cur.link; } else { delete cur.children; cur.link = cur.link || "#"; } panel.hidden = true; render(); };
+f("e-cancel").onclick = function(){ panel.hidden = true; };
+f("b-add").onclick = function(){ var n = path[path.length-1]; n.children = n.children || []; var c = { title: "New card", note: "", link: "#" }; n.children.push(c); render(); openEd(c); };
+f("b-code").onclick = function(){ var t = "var TREE = " + JSON.stringify(TREE, null, 2) + ";"; var o = f("e-out"); o.value = t; f("outbox").hidden = false; o.select(); try{ navigator.clipboard.writeText(t); }catch(e){} };
+f("e-close").onclick = function(){ f("outbox").hidden = true; };
+f("b-exit").onclick = function(){ location.hash = ""; };
+if(admin){ f("bar").hidden = false; }
 render();
 </script>
 </body>
