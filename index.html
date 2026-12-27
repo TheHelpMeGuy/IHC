@@ -174,7 +174,7 @@ function updateBar(){
   function add(t, fn){ var x = document.createElement("button"); x.textContent = t; x.onclick = fn; b.appendChild(x); }
   if(!user){ add("Sign in", function(){ signInWithPopup(auth, new GoogleAuthProvider()).catch(function(){}); }); }
   else {
-    if(isAdmin()){ add("+ Add card", addCard); add("Save to site", saveSite); }
+    if(isAdmin()){ add("+ Add card", addCard); add("Save to site", saveSite); add("Black Roof: " + (hacksOn ? "ON" : "OFF"), toggleHacks); }
     add("Sign out", function(){ signOut(auth).then(function(){ location.reload(); }); });
   }
 }
@@ -223,7 +223,9 @@ async function saveSite(){
     alert("Saved. Your changes are live.");
   }catch(e){ alert("Save failed: " + (e.code || e.message)); }
 }
-
+var hacksOn = true;
+getDoc(doc(db, "site", "hacks")).then(function(s){ if(s.exists()){ hacksOn = s.data().blackRoof !== false; updateBar(); } }).catch(function(){});
+function toggleHacks(){ var next = !hacksOn; setDoc(doc(db, "site", "hacks"), { blackRoof: next, updatedAt: Date.now() }).then(function(){ hacksOn = next; updateBar(); }).catch(function(e){ alert("Couldn't change it: " + (e.code || e.message)); }); }
 onAuthStateChanged(auth, function(u){ user = u; updateBar(); render(); });
 getDoc(doc(db, "site", "tree")).then(function(s){ if(s.exists()){ TREE = JSON.parse(s.data().json); path = [TREE]; render(); } }).catch(function(){});
 updateBar();
