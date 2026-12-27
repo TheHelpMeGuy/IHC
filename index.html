@@ -40,9 +40,9 @@ h1{margin:0;font-weight:300;letter-spacing:.32em;font-size:clamp(2.2rem,9vw,3.6r
 .ctl{display:flex;gap:8px;margin-top:8px}
 .ctl button,#bar button{font:inherit;font-size:.8rem;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 #bar{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;display:flex;gap:6px}
-#panel,#outbox{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:min(520px,94vw);padding:16px;border-radius:20px;background:var(--bg1);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.18);display:grid;gap:8px}
-#panel input[type=text],#panel textarea,#outbox textarea{font:inherit;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-#outbox textarea{height:180px;font-family:monospace;font-size:.75rem}
+#panel,#gate{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:min(520px,94vw);padding:16px;border-radius:20px;background:var(--bg1);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.18);display:grid;gap:8px}
+#panel input[type=text],#panel textarea,#gate input{font:inherit;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#gate p{margin:0;line-height:1.5}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @keyframes hue{from{filter:hue-rotate(-14deg)}to{filter:hue-rotate(18deg)}}
@@ -65,164 +65,78 @@ h1{margin:0;font-weight:300;letter-spacing:.32em;font-size:clamp(2.2rem,9vw,3.6r
 <label><input type="checkbox" id="e-folder"> Folder (holds more cards)</label>
 <div class="ctl"><button id="e-save">Save</button><button id="e-cancel">Cancel</button></div>
 </div>
-<div id="outbox" hidden><textarea id="e-out" readonly></textarea><small>Paste this over the old TREE in index.html on GitHub.</small><div class="ctl"><button id="e-close">Close</button></div></div>
-<div id="bar" hidden><button id="b-add">+ Add card</button><button id="b-code">Copy code</button><button id="b-exit">Exit</button></div>
+<div id="gate" hidden>
+<p id="g-msg"></p>
+<input type="text" id="g-zr" placeholder="Your ZR in-game ID" maxlength="40" hidden>
+<div class="ctl"><button id="g-go">Continue</button><button id="g-x">Close</button></div>
+</div>
 </main>
-<script>
+<div id="bar"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+var ADMIN_EMAIL = "YOUR_ADMIN_EMAIL@gmail.com";
+var app = initializeApp({
+  apiKey: "AIzaSyCOkR-Hj002zAukG702dIG9FwlO82gm5jA",
+  authDomain: "in-h0me-connections-b4d72.firebaseapp.com",
+  projectId: "in-h0me-connections-b4d72",
+  storageBucket: "in-h0me-connections-b4d72.firebasestorage.app",
+  messagingSenderId: "633814661599",
+  appId: "1:633814661599:web:72f153fc59788ba891ec6a"
+});
+var auth = getAuth(app), db = getFirestore(app);
+var user = null;
+
 var TREE = {
-  "title": "Home",
-  "children": [
-    {
-      "title": "Connections",
-      "note": "Games, socials and Discord",
-      "children": [
-        {
-          "title": "Games",
-          "note": "Where I play",
-          "children": [
-            {
-              "title": "ZR",
-              "note": "Clips, servers and my channel",
-              "children": [
-                {
-                  "title": "Clips",
-                  "note": "Highlights from my games",
-                  "children": [
-                    {
-                      "title": "Jay ZR montage",
-                      "note": "Add a short description here",
-                      "link": "https://youtu.be/F7RO3zTSzK8",
-                      "yt": "F7RO3zTSzK8"
-                    },
-                    {
-                      "title": "i suck with RD5 nades.",
-                      "note": "Add a short description here",
-                      "link": "https://www.youtube.com/shorts/qnjKPPqI4-U",
-                      "yt": "qnjKPPqI4-U"
-                    }
-                  ]
-                },
-                {
-                  "title": "Discord servers",
-                  "note": "Join the community",
-                  "link": "#"
-                },
-                {
-                  "title": "YouTube",
-                  "note": "My channel and Medal",
-                  "children": [
-                    {
-                      "title": "YouTube channel",
-                      "note": "@thehelpmeguyyt",
-                      "link": "https://youtube.com/@thehelpmeguyyt"
-                    },
-                    {
-                      "title": "Medal",
-                      "note": "My clips on Medal",
-                      "link": "https://medal.tv/u/TheHelpMeGuy?invite=ur-MSxNSlYsMTE1MzQxNzIzNw"
-                    }
-                  ]
-                },
-                {
-                  "title": "Hacks",
-                  "note": "Scripts and tools for ZR",
-                  "children": [
-                    {
-                      "title": "Extension",
-                      "note": "Black Roof browser extension. Install link coming soon.",
-                      "link": "#",
-                      "status": "on"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "title": "Fortnite",
-              "note": "Videos and clips",
-              "children": [
-                {
-                  "title": "Fortnite video",
-                  "note": "Add a short description here",
-                  "link": "https://youtu.be/M8ZbnhEsZl4",
-                  "yt": "M8ZbnhEsZl4"
-                }
-              ]
-            },
-            {
-              "title": "CS2",
-              "note": "Videos and clips",
-              "children": [
-                {
-                  "title": "CS2 video",
-                  "note": "Add a short description here",
-                  "link": "https://youtu.be/v-dPCLDu1t0",
-                  "yt": "v-dPCLDu1t0"
-                }
-              ]
-            },
-            {
-              "title": "Pixel Gun 3D",
-              "note": "Videos and clips",
-              "children": [
-                {
-                  "title": "Pixel Gun 3D video",
-                  "note": "Add a short description here",
-                  "link": "https://youtu.be/6-YVUFX49_k",
-                  "yt": "6-YVUFX49_k"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Socials",
-          "note": "Find me around the web",
-          "children": [
-            {
-              "title": "TheHelpMeGuyYT",
-              "note": "Gaming, phonk edits, crazy moments, insane plays, and all things gaming culture. Expect highlights, funny moments, and content",
-              "link": "https://youtube.com/@thehelpmeguyyt"
-            }
-          ]
-        },
-        {
-          "title": "Discord",
-          "note": "Servers I run or hang out in",
-          "children": []
-        }
-      ]
-    },
-    {
-      "title": "Projects",
-      "note": "Things I've made",
-      "children": [
-        {
-          "title": "Nycron AI",
-          "note": "My AI control center",
-          "link": "https://nycronai-control-center.base44.app"
-        },
-        {
-          "title": "ZR2",
-          "note": "Browser game, inspired by ZR. Discord link coming soon.",
-          "link": "#"
-        }
-      ]
-    },
-    {
-      "title": "Videos",
-      "note": "Links to my videos",
-      "children": []
-    },
-    {
-      "title": "CCE",
-      "note": "Folders and more, added any time",
-      "children": []
-    }
+  title: "Home",
+  children: [
+    { title: "Connections", note: "Games, socials and Discord", children: [
+      { title: "Games", note: "Where I play", children: [
+        { title: "ZR", note: "Clips, servers and my channel", children: [
+          { title: "Clips", note: "Highlights from my games", children: [
+            { title: "ZR video 1", note: "Add a short description here", link: "https://youtu.be/F7RO3zTSzK8", yt: "F7RO3zTSzK8" },
+            { title: "ZR short", note: "Add a short description here", link: "https://www.youtube.com/shorts/qnjKPPqI4-U", yt: "qnjKPPqI4-U" }
+          ]},
+          { title: "Discord servers", note: "Join the community", link: "#" },
+          { title: "YouTube", note: "My channel and Medal", children: [
+            { title: "YouTube channel", note: "@thehelpmeguyyt", link: "https://youtube.com/@thehelpmeguyyt" },
+            { title: "Medal", note: "My clips on Medal", link: "https://medal.tv/u/TheHelpMeGuy?invite=ur-MSxNSlYsMTE1MzQxNzIzNw" }
+          ]},
+          { title: "Hacks", note: "Scripts and tools for ZR. Sign in required.", gate: "hacks", children: [] }
+        ]},
+        { title: "Fortnite", note: "Videos and clips", children: [
+          { title: "Fortnite video", note: "Add a short description here", link: "https://youtu.be/M8ZbnhEsZl4", yt: "M8ZbnhEsZl4" }
+        ]},
+        { title: "CS2", note: "Videos and clips", children: [
+          { title: "CS2 video", note: "Add a short description here", link: "https://youtu.be/v-dPCLDu1t0", yt: "v-dPCLDu1t0" }
+        ]},
+        { title: "Pixel Gun 3D", note: "Videos and clips", children: [
+          { title: "Pixel Gun 3D video", note: "Add a short description here", link: "https://youtu.be/6-YVUFX49_k", yt: "6-YVUFX49_k" }
+        ]}
+      ]},
+      { title: "Socials", note: "Find me around the web", children: [
+        { title: "TheHelpMeGuyYT", note: "Gaming, phonk edits, crazy moments, insane plays, and all things gaming culture. Expect highlights, funny moments, and content", link: "https://youtube.com/@thehelpmeguyyt" }
+      ]},
+      { title: "Discord", note: "Servers I run or hang out in", children: [] }
+    ]},
+    { title: "Projects", note: "Things I've made", children: [
+      { title: "Nycron AI", note: "My AI control center", link: "https://nycronai-control-center.base44.app" },
+      { title: "ZR2", note: "Browser game, inspired by ZR. Discord link coming soon.", link: "#" }
+    ]},
+    { title: "Videos", note: "Links to my videos", children: [] },
+    { title: "CCE", note: "Paid Discord events. Sign in required.", gate: "cce", children: [] }
   ]
 };
 var path = [TREE];
 var grid = document.getElementById("grid"), crumbs = document.getElementById("crumbs");
+var panel = document.getElementById("panel"), cur = null, gateNode = null, gmode = "";
+function f(id){ return document.getElementById(id); }
+function isAdmin(){ return !!user && user.email === ADMIN_EMAIL; }
+function href(c){ var h = c.link || "#"; if(user && /^https:\/\/buy\.stripe\.com\//.test(h)){ h += (h.indexOf("?") < 0 ? "?" : "&") + "prefilled_email=" + encodeURIComponent(user.email); } return h; }
+function strip(n){ var o = {}; for(var k in n){ if(k === "gloaded") continue; if(k === "children"){ o.children = n.gate ? [] : (n.children || []).map(strip); } else { o[k] = n[k]; } } return o; }
+
 function render(){
   var node = path[path.length-1];
   crumbs.innerHTML = "";
@@ -247,25 +161,72 @@ function render(){
     el.querySelector("p").textContent = c.note || "";
     if(c.yt || c.thumb){ var im = document.createElement("img"); im.className = "thumb"; im.alt = ""; im.loading = "lazy"; im.onerror = function(){ im.remove(); }; im.src = c.thumb || ("https://i.ytimg.com/vi/" + c.yt + "/hqdefault.jpg"); el.insertBefore(im, el.firstChild); }
     if(c.status){ var p = document.createElement("span"); p.className = "pill"; p.textContent = "Status: " + c.status; el.appendChild(p); }
-    if(c.children){ el.onclick = function(){ path.push(c); render(); }; }
-    else { el.href = c.link || "#"; el.target = "_blank"; el.rel = "noopener"; }
-    if(admin){ var w = document.createElement("div"); w.appendChild(el); var ct = document.createElement("div"); ct.className = "ctl"; ct.innerHTML = "<button>Edit</button><button>Delete</button>"; var d = ct.children[1]; ct.children[0].onclick = function(){ openEd(c); }; d.onclick = function(){ if(d.textContent === "Delete"){ d.textContent = "Sure?"; } else { node.children.splice(i,1); render(); } }; w.appendChild(ct); grid.appendChild(w); }
+    if(c.gate && !c.gloaded){ el.onclick = function(){ openGate(c); }; }
+    else if(c.children){ el.onclick = function(){ path.push(c); render(); }; }
+    else { el.href = href(c); el.target = "_blank"; el.rel = "noopener"; }
+    if(isAdmin()){ var w = document.createElement("div"); w.appendChild(el); var ct = document.createElement("div"); ct.className = "ctl"; ct.innerHTML = "<button>Edit</button><button>Delete</button>"; var d = ct.children[1]; ct.children[0].onclick = function(){ openEd(c); }; d.onclick = function(){ if(d.textContent === "Delete"){ d.textContent = "Sure?"; } else { node.children.splice(i,1); render(); } }; w.appendChild(ct); grid.appendChild(w); }
     else { grid.appendChild(el); }
   });
 }
-var admin = location.hash === "#admin";
-window.onhashchange = function(){ location.reload(); };
-var panel = document.getElementById("panel"), cur = null;
-function f(id){ return document.getElementById(id); }
+
+function updateBar(){
+  var b = f("bar"); b.innerHTML = "";
+  function add(t, fn){ var x = document.createElement("button"); x.textContent = t; x.onclick = fn; b.appendChild(x); }
+  if(!user){ add("Sign in", function(){ signInWithPopup(auth, new GoogleAuthProvider()).catch(function(){}); }); }
+  else {
+    if(isAdmin()){ add("+ Add card", addCard); add("Save to site", saveSite); }
+    add("Sign out", function(){ signOut(auth).then(function(){ location.reload(); }); });
+  }
+}
+
+function showGate(c, mode, text){
+  gateNode = c; gmode = mode; f("g-msg").textContent = text; f("g-zr").hidden = mode !== "zr";
+  f("g-go").textContent = mode === "signin" ? "Sign in with Google" : mode === "zr" ? "Save and continue" : "OK";
+  f("gate").hidden = false;
+}
+async function openGate(c){
+  if(!user){ showGate(c, "signin", "Sign in with your Google account to open " + c.title + "."); return; }
+  try{
+    var s = await getDoc(doc(db, "gated", c.gate));
+    c.children = s.exists() ? JSON.parse(s.data().json) : [];
+    c.gloaded = true; f("gate").hidden = true; path.push(c); render();
+  }catch(e){
+    if(c.gate === "hacks" && e.code === "permission-denied"){ showGate(c, "zr", "Enter your ZR in-game ID so we know who this is. We save your Google email and ZR ID."); }
+    else { showGate(c, "error", "Couldn't open this right now. Try again in a moment."); }
+  }
+}
+f("g-go").onclick = async function(){
+  var c = gateNode;
+  try{
+    if(gmode === "signin"){ var r = await signInWithPopup(auth, new GoogleAuthProvider()); user = r.user; updateBar(); render(); openGate(c); }
+    else if(gmode === "zr"){
+      var z = f("g-zr").value.trim();
+      if(!z || z.length > 40){ f("g-msg").textContent = "Enter your ZR ID (up to 40 characters)."; return; }
+      await setDoc(doc(db, "zrUsers", user.uid), { zrId: z, email: user.email, name: user.displayName || "", updatedAt: Date.now() });
+      openGate(c);
+    } else { f("gate").hidden = true; }
+  }catch(e){ f("g-msg").textContent = "Something went wrong. Try again."; }
+};
+f("g-x").onclick = function(){ f("gate").hidden = true; };
+
 function setOpt(o,k,v){ v = v.trim(); if(v){ o[k] = v; } else { delete o[k]; } }
 function openEd(c){ cur = c; f("e-title").value = c.title || ""; f("e-note").value = c.note || ""; f("e-link").value = c.link || ""; f("e-yt").value = c.yt || ""; f("e-folder").checked = !!c.children; panel.hidden = false; }
 f("e-save").onclick = function(){ cur.title = f("e-title").value; cur.note = f("e-note").value; setOpt(cur,"link",f("e-link").value); setOpt(cur,"yt",f("e-yt").value); if(f("e-folder").checked){ cur.children = cur.children || []; delete cur.link; } else { delete cur.children; cur.link = cur.link || "#"; } panel.hidden = true; render(); };
 f("e-cancel").onclick = function(){ panel.hidden = true; };
-f("b-add").onclick = function(){ var n = path[path.length-1]; n.children = n.children || []; var c = { title: "New card", note: "", link: "#" }; n.children.push(c); render(); openEd(c); };
-f("b-code").onclick = function(){ var t = "var TREE = " + JSON.stringify(TREE, null, 2) + ";"; var o = f("e-out"); o.value = t; f("outbox").hidden = false; o.select(); try{ navigator.clipboard.writeText(t); }catch(e){} };
-f("e-close").onclick = function(){ f("outbox").hidden = true; };
-f("b-exit").onclick = function(){ location.hash = ""; };
-if(admin){ f("bar").hidden = false; }
+function addCard(){ var n = path[path.length-1]; n.children = n.children || []; var c = { title: "New card", note: "", link: "#" }; n.children.push(c); render(); openEd(c); }
+async function saveSite(){
+  try{
+    await setDoc(doc(db, "site", "tree"), { json: JSON.stringify(strip(TREE)) });
+    var gs = [];
+    (function w(n){ if(n.gate && n.gloaded){ gs.push(setDoc(doc(db, "gated", n.gate), { json: JSON.stringify((n.children || []).map(strip)) })); } (n.children || []).forEach(w); })(TREE);
+    await Promise.all(gs);
+    alert("Saved. Your changes are live.");
+  }catch(e){ alert("Save failed: " + (e.code || e.message)); }
+}
+
+onAuthStateChanged(auth, function(u){ user = u; updateBar(); render(); });
+getDoc(doc(db, "site", "tree")).then(function(s){ if(s.exists()){ TREE = JSON.parse(s.data().json); path = [TREE]; render(); } }).catch(function(){});
+updateBar();
 render();
 </script>
 </body>
